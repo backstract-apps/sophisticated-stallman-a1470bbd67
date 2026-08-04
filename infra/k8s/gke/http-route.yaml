@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: sophisticated-stallman-a1470bbd67-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-east-2-backstractelb-9526f7-coll-bb999db83401410d985027f5cd5d0ee3
+      backendRefs:
+        - name: sophisticated-stallman-a1470bbd67-srv
+          port: 80

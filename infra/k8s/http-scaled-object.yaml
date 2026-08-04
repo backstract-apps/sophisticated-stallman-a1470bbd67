@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sophisticated-stallman-a1470bbd67-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-9526f7-coll-bb999db83401410d985027f5cd5d0ee3/ # e.g. /infallible-naveen-... sophisticated-stallman-a1470bbd67/
+  scaleTargetRef:
+    name: sophisticated-stallman-a1470bbd67-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sophisticated-stallman-a1470bbd67-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

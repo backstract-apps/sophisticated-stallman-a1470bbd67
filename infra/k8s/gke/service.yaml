@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sophisticated-stallman-a1470bbd67-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: sophisticated-stallman-a1470bbd67
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
